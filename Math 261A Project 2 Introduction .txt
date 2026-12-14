@@ -1,0 +1,9 @@
+﻿Introduction
+Judging the quality of the hospital is very important in healthcare. Generally, people judge hospitals based on certain predictors, such as spending, death rates, readmission rates and surgery procedures et cetera. However, the quality of those predictors have been debated, which means it can be tricky to build an effective model to predict the quality of the hospital. We want to ask ourselves,
+My Research Question
+What is the relationship between readmission rates for CABG patients and the death rate of CABG patients? CABG stands for coronary artery bypass grafting or also called heart bypass surgery. CABG can be used to treat heart attacks if they’re severe. The question is focused on the existence of the relationship and regression analysis can showcase that. We could also talk about the structure of the relationship as well. Are they indicative of surgery failures or is it more nuanced?
+Introduce the issue
+One of the most common surgeries in the world is the CABG (coronary artery bypass grafting) surgery. Or also known as the heart bypass surgery. It is one of the most common ways to fight against heart attacks. There are many factors to a successful CABG surgery. It involves the care of the patient before the surgery, the cleaninless of the surgery and the aftercare.
+Introduce the potential solution
+To examine a effective model to predict CABG rates, we can examine the relationship between CABG readmission rates and the death rate of CABG patients.
+Introduce the thesis

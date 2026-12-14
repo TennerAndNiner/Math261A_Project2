@@ -1,0 +1,334 @@
+---
+title: "Math 261A Project 2 Version 2"
+author:
+  - name: "Vinhem Duong"
+    affiliation: 
+      - name: San Jose State University
+      - department: Math 261A, Professor Peter Gao
+format: 
+  pdf:
+    colorlinks: true
+    urlcolor: blue
+editor: visual
+abstract: "This project 2 focuses on the relationship between the rate of readmissions for CABG and the death rate of CABG. A relationship is found, but it forms a cluster. A cluster is not suited for linear regression, therefore we have decided to improve upon it using multiple regression. Multiple regression is a significant improvement, however it doesn't improve it by much. We have concluded that the rate of readmissions is important when it is paired with another predictor."
+bibliography: /Users/vinhemduong/R_Code/Project2/referencesProj2.bib
+link-citations: true
+cite-method: biblatex
+date: Dec 14, 2026
+---
+
+# Introduction
+
+## Introduce the issue
+
+In the medical world, hospitals use readmission rates to judge the quality of care for a patient. Governments use readmission rates to judge hospitals if they are performing effectively or not. They can either tax or fund hospitals based on their performance using this indicator. Therefore, the quality and the assessment of the rate of readmission is an important tool to be used to predict the potential health outcomes of a patient.
+
+### What is the rate of readmission?
+
+Readmission rates refer to the planned or unplanned revisits of a patient after an operation.
+
+### Why do we care about the rate of readmission?
+
+Hospitals commonly used them to judge patient health, potential outcomes, spending and resource management. However, this usage is debated. One of the most controversial things in the medical community is the viability for readmission rates. Doctors need good quality indicators to determine if the patient will be healthy or if complications can arise. Readmission rates are one of them. Usually it is a signal of possible complications as the patient has to return to get further treatment. However, it can be simply a standard check-up or operations for improvement.
+
+In the United States, healthcare pricing is notoriously difficult. The rate of readmission is used to predict the cost of operations. With all of this in mind, it becomes of utmost importance to improve the quality of the rate of readmission and the viability of it as well.
+
+Judging the quality of the hospital is very important in healthcare. Generally, people judge hospitals based on certain predictors, such as spending, death rates, readmission rates and surgery procedures et cetera. However, the quality of those predictors have been debated, which means it can be tricky to build an effective model to predict the quality of the hospital. We want to ask ourselves,
+
+### For CABG
+
+For CABG, specifically, readmission rates are used to judge the success of an operation and to predict patient outcomes. However, there are issues with readmission rates for CABG. Readmission rate are too vague and cannot answer the question alone completely. Readmission rates do not take into account what has caused the issue and how to remedy it. Readmission rates alone may not be effective at building a prediction model due to inherent issues with data.
+
+In America, heart disease is the number one killer of Americans (Source). CABG is the most common surgery in America (Source). Building an effective prediction model with the rate of readmission for CABG is very important.
+
+### Introduce the question
+
+The question we want to answer is this; how can we improve the viablity of the rate of readmissions for CABG? How can we build an effective model that can predict outcomes accurately and make it easier to judge the quality of care for the patient?
+
+## Introduce the potential solution
+
+We can do this by comparing the rate of readmissions for CABG with the death rate of CABG. We can use then use multiple regression, where other predictors are used to compliment the rate of readmissions. The rate of readmissions alone is not enough to predict the death rate. We can use log transform to change the model, where it can meet the assumptions of linear regression.
+
+To do this we will use linear regression, Linear regression will allow us to see the relationship between readmission rates and death rates for CABG. With this at hand, we can see and examine the structure.
+
+After, that we can see if linear regression plot meets the assumptions, using residuals plot and errors. The residuals plot will tell us the nature of the errors. After that, we can plot a quantile-quantile plot to examine if the residuals fit a normal distribution
+
+Readmission rates are the not only quality indicator we can use to see the death rates for CABG. Obviously, we need an expansion to examine the relationship even further. In this case, we can include other quality indicators to build a model that will predict death rates for CABG. We can use other quality indicators such as ones related to complications after surgery. Because we want readmission rates tied to errors with surgery, we could include metrics such as accidental cuts and infections
+
+The problem now becomes a multiple regression problem, since we have multiple variables it will be a lot harder to plot the graph. Therefore, we could potentially use a transformation to make it easier to visualize.
+
+### What is CABG?
+
+One of the most common surgeries in the world is the CABG (coronary artery bypass grafting) surgery. It is also known as the heart bypass surgery. It is one of the most common ways to fight against heart attacks. It involves creating new paths to bypass blockages so blood can flow in the heart. The surgeon would take a blood vessel or a graft from some other part of the body. Then, attach it to the heart so blood can flow in.
+
+CABG is relatively safe, nonetheless, complications can arise where we need to readmitt patients. These complications can occur due to infections, heart attacks, simple graft failure or accidental cuts. Therefore, readmission rates including rates for these complications are important to gauge the quality of CABG.
+
+## Introduce the thesis
+
+We can improve the rate of readmission for CABG as a prediction tool for the death rate of CABG, by including other variables and modifying the structure, as the rate of readmission alone is not sufficient to predict the death rate of CABG.
+
+# Data
+
+## Introduce the data
+
+Our dataset is a list of hospitals with their respective quality indicators. The dataset contains 5,334 rows with 75 columns. Some column example are death rates for patients, broken hip fall from surgery and recommended hospital mean scores. A lot of data row values are empty. We will have to select our data columns first, then clean it in response to empty values.
+
+This dataset is from [@zenodo], where it was compiled under [@gitHubAuthor]. The dataset was created by David Rench McCauley. Originally, it was used to predict healthcare prices. This information was culled from the Centers for Medicare and Medicaid Services open data API for July 2019. McCauley’s Github gives more information on how it was culled.
+
+## Column Information
+
+Amongst those 75 columns, 13 of those columns are columns which tell us information about the type and the location of hospital. The rest are columns which give us information about the hospital healthcare rates and outcomes. For this project, the primary columns we will use are rates of readmission for CABG and death rates of patients for CABG.
+
+## Cleaning
+
+## Issues with the data
+
+There are many gaps in data. Before, we begin we have to clean the data beforehand. Intially we started with 5334 rows. But after, using rate of readmission for CABG and death rate of CABG, the number of points reduce to 989 data points. Not every hospital is included, so this can be problematic when assessing the rate of readmission as whole. As the number of data variables decrease, we can expect standard error to go up. With the inclusion of other variables, we can expect the number of data point to go down even further.
+
+## Added Variables
+
+### How are they measured?
+
+Both predictors are rated in percentage points. They both represent the unexpected readmission rates within 30 days. Readmissions where it is planned, is not counted. In fact, all relevant predictors rates work in this way. For the death rate, if the person is deceased within 30 days after the surgery, then it is counted. It does not necessarily mean that the person has died as the result of the surgery.
+
+# Methods
+
+## Simple Linear Regression
+
+We begin with using simple linear regression. The basic model has 2 variables, the death rate of CABG surgery patients and the rate of readmission rates of CABG patients.
+
+$$Y = \beta_0 + \beta_1X + \varepsilon_i$$
+
+Y is our response variable and X represents the unit of the rate of readmission. $\varepsilon$ represents the error from a normal distribution.
+
+### Basic Plot
+
+```{r}
+#| echo: false
+my_data <- read.csv("/Users/vinhemduong/R_Code/Project2/unified_CMS_data.csv")
+
+
+deathRateCABG <- my_data$Death.rate.for.CABG.surgery.patients
+
+rateOfReAD_CABG <- my_data$Rate.of.readmission.for.CABG
+
+
+mod <- lm(formula = deathRateCABG ~ rateOfReAD_CABG)
+intercept <- mod$coefficients[1]
+slope <- mod$coefficients[2]
+
+plot(rateOfReAD_CABG, deathRateCABG)
+abline(intercept, slope)
+#summary(mod)
+```
+
+$$Y = 1.5595 + 1.5681X$$
+
+A positive relationship is formed here. We can see that as the rate of readmission increases so does the death rate. But that doesn't tell us anything much. It doesn't tell us if the quality of rate of readmission is good. It doesn't answer the nuances of the question. Also, a cluster is formed, so perhaps linear regression may not be appropriate. We would need more variables to flatten the model or transform it.
+
+To tackle the cluster, we can make a normal QQ-plot to see what the distribution is.
+
+### Why does the rate of readmission alone not work?
+
+The issue with this method, is that it's too simple to get an accurate answer. Obviously, the rate of CABG readmissions alone can not tell us everything about the death rate of CABG. Therefore, we must improve our methodology, by including more variables. Variables such as accidental cuts and tears, blood stream or infections or serious complications.
+
+### QQ Plot
+
+```{r}
+#| echo: false
+library(ggplot2)
+my_data <- read.csv("/Users/vinhemduong/R_Code/Project2/unified_CMS_data.csv")
+
+
+#deathRateCABG <- my_data$Death.rate.for.CABG.surgery.patients
+
+#rateOfReAD_CABG <- my_data$Rate.of.readmission.for.CABG
+
+my_data1 <- my_data[!(is.na(my_data$Death.rate.for.CABG.surgery.patients) | trimws(my_data$Death.rate.for.CABG.surgery.patients) ==""),]
+
+
+my_data2 <- my_data1[!(is.na(my_data1$Rate.of.readmission.for.CABG) | trimws(my_data1$Rate.of.readmission.for.CABG) ==""),]
+
+#clean <- df[!is.na(df$commission_date),]
+
+mod <- lm(formula = my_data2$Death.rate.for.CABG.surgery.patients ~ my_data2$Rate.of.readmission.for.CABG, data = my_data2)
+intercept <- mod$coefficients[1]
+slope <- mod$coefficients[2]
+
+#plot(rateOfReAD_CABG, deathRateCABG)
+#abline(intercept, slope)
+
+my_data2$predicted_CABG <- fitted.values(mod)
+my_data2$residuals_CABG <- residuals(mod)
+#ggplot(data = my_data2, aes(x = predicted_CABG, y = residuals_CABG)) + geom_smooth(formula = y ~ x, method = "lm", se = F) + labs(title = "Title", x = "Predicted", y = "Residuals") + geom_point(color = "black", alpha = 0.6) + geom_hline(yintercept = 0,linetype = "dashed")
+
+qqp <- ggplot(data = my_data2, aes(sample = residuals_CABG)) + stat_qq(color = "steelblue") + stat_qq_line(color = "red", linewidth = 1) + 
+  theme_minimal() + ggtitle("Q-Q Plot") + labs(x = "Quartiles", y = "Residuals")
+qqp
+```
+
+### Why is the U-Shape skew a problem?
+
+Large values appear more common in this distribution. Therefore, we have to use different methods such as variable selection or multiple regression to solve this issue. The U-Shape in a QQ-Plot, indicates that the normal distribution is heavily right-skewed. This could violate the one of the assumptions based on errors.
+
+We want it resemble a normal distribution so the assumptions can be used more effectively here.
+
+## Multiple Linear Regression
+
+Of course, due to the model being too simple. We should not use this model by itself. We need to include other terms that could be useful for prediction. Predictors such as cleanliness, acciential cuts and tears from medical treatment or wounds that split open after surgery. With these in mind, we can make more nuanced assessments about the death rate of CABG. Let's also see how this could potentially affect our QQ-Plot.
+
+### Multiple LR Plot
+
+```{r}
+#| echo: false
+my_data <- read.csv("/Users/vinhemduong/R_Code/Project2/unified_CMS_data.csv")
+
+deathRateCABG <- my_data$Death.rate.for.CABG.surgery.patients
+
+rateOfReAD_CABG <- my_data$Rate.of.readmission.for.CABG
+
+bloodStream_Infection <- my_data$Blood.stream.infection.after.surgery
+
+accidentalCuts <- my_data$Accidental.cuts.and.tears.from.medical.treatment
+
+cleanliness <- my_data$Cleanliness...linear.mean.score
+
+mod <- lm(formula = deathRateCABG ~ rateOfReAD_CABG + bloodStream_Infection + accidentalCuts)
+intercept <- mod$coefficients[1]
+slope <- mod$coefficients[2]
+
+plot(rateOfReAD_CABG + bloodStream_Infection + accidentalCuts, deathRateCABG)
+#abline(intercept, slope)
+#summary(mod)
+```
+
+### Added Variables & why they're relevant
+
+$$Y = 1.41936 + 1.46425X_1 + 0.05099X_2 - 0.01894X_3$$
+
+The degrees of freedom have reduced to 973. $R^2$ has increased, but the residual standard error has lowered due to the decrease in points.
+
+### QQ Plot
+
+```{r}
+#| echo: false
+library(ggplot2)
+my_data <- read.csv("/Users/vinhemduong/R_Code/Project2/unified_CMS_data.csv")
+
+my_data1 <- my_data[!(is.na(my_data$Death.rate.for.CABG.surgery.patients) | trimws(my_data$Death.rate.for.CABG.surgery.patients) ==""),]
+
+my_data2 <- my_data1[!(is.na(my_data1$Rate.of.readmission.for.CABG) | trimws(my_data1$Rate.of.readmission.for.CABG) ==""),]
+
+my_data3<- my_data2[!(is.na(my_data2$Blood.stream.infection.after.surgery) | trimws(my_data2$Blood.stream.infection.after.surgery) ==""),]
+
+my_data4<- my_data3[!(is.na(my_data3$Accidental.cuts.and.tears.from.medical.treatment) | trimws(my_data3$Accidental.cuts.and.tears.from.medical.treatment) ==""),]
+
+rorCABG <- my_data4$Rate.of.readmission.for.CABG
+drCABG <- my_data4$Death.rate.for.CABG.surgery.patients
+bsiCABG <- my_data4$Blood.stream.infection.after.surgery
+actCABG <- my_data4$Accidental.cuts.and.tears.from.medical.treatment
+
+mod <- lm(formula = drCABG ~ rorCABG + bsiCABG + actCABG, data = my_data4)
+intercept <- mod$coefficients[1]
+slope <- mod$coefficients[2]
+
+
+my_data4$predicted_CABG <- fitted.values(mod)
+my_data4$residuals_CABG <- residuals(mod)
+#ggplot(data = my_data2, aes(x = predicted_CABG, y = residuals_CABG)) + geom_smooth(formula = y ~ x, method = "lm", se = F) + labs(title = "Title", x = "Predicted", y = "Residuals") + geom_point(color = "black", alpha = 0.6) + geom_hline(yintercept = 0,linetype = "dashed")
+
+qqp <- ggplot(data = my_data4, aes(sample = residuals_CABG)) + stat_qq(color = "steelblue") + stat_qq_line(color = "red", linewidth = 1) + 
+  theme_minimal() + ggtitle("Q-Q Plot") + labs(x = "Quartiles", y = "Residuals")
+qqp
+```
+
+### The inclusion of other predictors addresses the complexity of the problem.
+
+### How does the multiple regression make it more accurate?
+
+### How does the interpretation of the parameters change between each model?
+
+The changed model is flatter and more suitable for linear regression. We know that rate of readmission alone, is not suitable by itself, therefore we want to include other predictors to improve upon our question
+
+In the first model, we have simply the rate of readmission to use. The interpretation of the parameter is very simple using only the rate of readmission to find the expected change in the death rate for CABG.
+
+In the second model, the interpretation of the parameters change and becomes more nuanced. The rate of readmission is not alone and contains other factors such as
+
+## Log Transformation
+
+### The right skew is an issue
+
+### How does the log transformation work?
+
+Log Transformation works by compressing the larger values more so than the smaller ones. Log here is automatically set to $log_e$ The log applies to both the predictor variable and the response variable.
+
+### We need to implement the log transform.
+
+```{r}
+#| echo: false
+my_data <- read.csv("/Users/vinhemduong/R_Code/Project2/unified_CMS_data.csv")
+
+deathRateCABG <- my_data$Death.rate.for.CABG.surgery.patients
+
+rateOfReAD_CABG <- my_data$Rate.of.readmission.for.CABG
+
+bloodStream_Infection <- my_data$Blood.stream.infection.after.surgery
+
+accidentalCuts <- my_data$Accidental.cuts.and.tears.from.medical.treatment
+
+cleanliness <- my_data$Cleanliness...linear.mean.score
+
+mod <- lm(formula = log(deathRateCABG) ~ log(rateOfReAD_CABG + bloodStream_Infection + accidentalCuts))
+intercept <- mod$coefficients[1]
+slope <- mod$coefficients[2]
+
+plot(log(rateOfReAD_CABG + bloodStream_Infection + accidentalCuts), log(deathRateCABG))
+abline(intercept, slope)
+#summary(mod)
+```
+
+## QQ Plot
+
+```{r}
+#| echo: false
+library(ggplot2)
+my_data <- read.csv("/Users/vinhemduong/R_Code/Project2/unified_CMS_data.csv")
+
+my_data1 <- my_data[!(is.na(my_data$Death.rate.for.CABG.surgery.patients) | trimws(my_data$Death.rate.for.CABG.surgery.patients) ==""),]
+
+my_data2 <- my_data1[!(is.na(my_data1$Rate.of.readmission.for.CABG) | trimws(my_data1$Rate.of.readmission.for.CABG) ==""),]
+
+my_data3<- my_data2[!(is.na(my_data2$Blood.stream.infection.after.surgery) | trimws(my_data2$Blood.stream.infection.after.surgery) ==""),]
+
+my_data4<- my_data3[!(is.na(my_data3$Accidental.cuts.and.tears.from.medical.treatment) | trimws(my_data3$Accidental.cuts.and.tears.from.medical.treatment) ==""),]
+
+rorCABG <- my_data4$Rate.of.readmission.for.CABG
+drCABG <- my_data4$Death.rate.for.CABG.surgery.patients
+bsiCABG <- my_data4$Blood.stream.infection.after.surgery
+actCABG <- my_data4$Accidental.cuts.and.tears.from.medical.treatment
+
+mod <- lm(formula = log(drCABG) ~ log(rorCABG + bsiCABG + actCABG), data = my_data4)
+intercept <- mod$coefficients[1]
+slope <- mod$coefficients[2]
+
+
+my_data4$predicted_CABG <- fitted.values(mod)
+my_data4$residuals_CABG <- residuals(mod)
+#ggplot(data = my_data2, aes(x = predicted_CABG, y = residuals_CABG)) + geom_smooth(formula = y ~ x, method = "lm", se = F) + labs(title = "Title", x = "Predicted", y = "Residuals") + geom_point(color = "black", alpha = 0.6) + geom_hline(yintercept = 0,linetype = "dashed")
+
+qqp <- ggplot(data = my_data4, aes(sample = residuals_CABG)) + stat_qq(color = "steelblue") + stat_qq_line(color = "red", linewidth = 1) + 
+  theme_minimal() + ggtitle("Q-Q Plot") + labs(x = "Quartiles", y = "Residuals")
+qqp
+```
+
+The U-Shape skew disappears, therefore we now have a much better model, where the skew is gone and normality is achieved. By now,
+
+# Conclusion
+
+In conclusion, the rate of readmission is shown to be a good quality indicator not by itself, but complimented with other indicators. With the rate of readmission with CABG by itself, the graph forms a cluster. Linear Regression is not suited for it, therefore, we can remedy this cluster by using multiple regression by adding more variables to make it flatter and far more effective for a prediction plot.
+
+## GitHub Link:
+
+<https://github.com/TennerAndNiner/Math261A_Project2>
+
+<!-- \printbibliography -->

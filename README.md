@@ -24,4 +24,6 @@ I've also had assistance with other classmates which I will not name here, but o
 
 ## Content
 
+The final paper written is Version2.pdf
+
 This project contains an MIT License.

@@ -11,6 +11,9 @@ format:
     urlcolor: blue
     fig-cap-location: bottom
 editor: visual
+execute:
+  warning: false
+  message: false
 abstract: "This project focuses on improving the relationship between the rate of readmissions for CABG (coronary artery bypass surgery) and the death rate of CABG. A cluster is formed at the base model. A cluster is not suited for linear regression, because it violates the normality assumption. Therefore we have decided to improve upon it using multiple regression. Multiple regression is a significant improvement, however it does not get rid of the violation of normality. Therefore, we would have to use a log transform on the model."
 bibliography: /Users/vinhemduong/R_Code/Project2/referencesProj2.bib
 link-citations: true
@@ -361,7 +364,7 @@ intercept <- mod$coefficients[1]
 slope <- mod$coefficients[2]
 
 ggp <- ggplot(data = my_data, aes(x = log(combined), y = log(deathRateCABG))) +
-  geom_point() + labs(title = "Combined Parameters Vs Death Rate", x ="Combined Parameters", y = "Death Rate", caption = sprintf("Intercept = %.2f, Slope = %.2f\nDegrees of Freedom: %d\nCombined Parameters = rates of Readmission + Blood Stream Infection + Accidental Cuts + Complications\nRSE: 0.255", intercept, slope, 975))
+  geom_point() + labs(title = "Combined Parameters Vs Death Rate", x ="Combined Parameters", y = "Death Rate", caption = sprintf("Intercept = %.2f, Slope = %.2f\nDegrees of Freedom: %d\nCombined Parameters = rates of Readmission + Blood Stream Infection \n+ Accidental Cuts + Complications\nRSE: 0.255", intercept, slope, 975))
 
 ggp + geom_abline(intercept = intercept, slope = slope, color = "red")
 ```
